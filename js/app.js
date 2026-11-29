@@ -463,13 +463,18 @@ async function renderExperienceDetail() {
       ${timelineHtml(e.content)}
 
       <p class="meta" style="margin-top:16px">공감 ${e.likeCount} / 조회 ${e.viewCount}</p>
-      <!-- 공감했으면(방금 성공 / 이전에 공감) 버튼은 항상 "공감함" + 비활성화 -->
-      <button id="like-btn" class="btn" ${liked ? "disabled" : ""}>
+      <!-- 공감했으면 "공감함"(눌린 모양), 공감함 상태에서 다시 누르면 "이미 공감한 기록입니다" 안내 -->
+      <button id="like-btn" class="btn" ${liked ? 'aria-pressed="true"' : ""}>
         ${liked ? "공감함" : "공감하기"}
       </button>
       <p class="meta" style="margin-top:8px">${esc(message)}</p>`;
 
-    if (!liked) document.getElementById("like-btn").onclick = onLike;
+    document.getElementById("like-btn").onclick = liked ? onLikeAgain : onLike;
+  }
+
+  // 공감함 상태에서 다시 누름: 서버 호출 없이 안내만 띄움 (5초 뒤 사라짐)
+  function onLikeAgain() {
+    showToast(ERROR_MESSAGES.AlreadyLiked);
   }
 
   async function onLike() {
@@ -490,8 +495,6 @@ async function renderExperienceDetail() {
   }
 
   draw();
-  // 이미 공감한 기록에 들어오면 안내를 한 번만 띄움 (5초 뒤 사라짐)
-  if (likedBefore) showToast(ERROR_MESSAGES.AlreadyLiked);
 }
 
 // --- 일회성 안내 (토스트): 화면 아래에 잠깐 띄웠다가 자동으로 사라짐 ---
