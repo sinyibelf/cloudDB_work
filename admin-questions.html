@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>질문 관리 - 페르소나 자기소개</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <div id="admin-bar"></div>
+    <h1>질문 관리</h1>
+    <div id="aq-status" style="margin-bottom:16px"></div>
+    <div id="aq-list" class="admin-list"></div>
+    <p style="text-align:center; margin-top:16px">
+      <button id="aq-more-btn" class="btn" hidden>더보기</button>
+    </p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script>renderAdminQuestions();</script>
+</body>
+</html>

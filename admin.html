@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>기록 관리 - 페르소나 자기소개</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <div id="admin-bar"></div>
+    <h1>기록 관리</h1>
+    <p id="pending-count" class="meta">답변 대기 질문 개수 불러오는 중...</p>
+
+    <!-- 페르소나 -->
+    <div class="admin-head">
+      <h2>페르소나</h2>
+      <button type="button" class="btn" id="new-persona-btn">새 페르소나</button>
+    </div>
+    <form id="persona-form" class="block admin-form" hidden>
+      <h3 id="pf-title">새 페르소나</h3>
+      <label for="pf-name">이름 (1~20자)</label>
+      <input id="pf-name" type="text" maxlength="20">
+      <label for="pf-description">한 줄 설명 (1~50자)</label>
+      <input id="pf-description" type="text" maxlength="50">
+      <label for="pf-tags">대표 태그 (쉼표로 구분, 최대 3개)</label>
+      <input id="pf-tags" type="text" placeholder="예: 학부생, AI, 클라우드">
+      <p id="pf-message" class="meta" style="margin-top:12px"></p>
+      <button type="submit" class="btn">저장</button>
+      <button type="button" class="btn" id="pf-cancel">취소</button>
+    </form>
+    <div id="admin-persona-list" class="admin-list"></div>
+
+    <!-- 경험 기록 -->
+    <div class="admin-head">
+      <h2>경험 기록</h2>
+      <button type="button" class="btn" id="new-experience-btn">새 기록 작성</button>
+    </div>
+    <form id="experience-form" class="block admin-form" hidden>
+      <h3 id="ef-title-label">새 기록 작성</h3>
+      <label for="ef-persona">페르소나</label>
+      <select id="ef-persona"></select>
+      <label for="ef-title">제목 (1~50자)</label>
+      <input id="ef-title" type="text" maxlength="50">
+      <div class="admin-row">
+        <div>
+          <label for="ef-start">시작일 (필수)</label>
+          <input id="ef-start" type="date">
+        </div>
+        <div>
+          <label for="ef-end">종료일 (진행 중이면 비움)</label>
+          <input id="ef-end" type="date">
+        </div>
+      </div>
+      <label for="ef-content">내용 (1~1000자, "상황: / 과정: / 결과:" 줄로 쓰면 상세 화면에서 타임라인으로 표시)</label>
+      <textarea id="ef-content" rows="8" maxlength="1000"></textarea>
+      <label for="ef-tags">태그 (쉼표로 구분, 최대 5개, 각 10자 이내)</label>
+      <input id="ef-tags" type="text">
+      <p id="ef-message" class="meta" style="margin-top:12px"></p>
+      <button type="submit" class="btn">저장</button>
+      <button type="button" class="btn" id="ef-cancel">취소</button>
+    </form>
+    <div class="admin-row" style="margin-bottom:12px">
+      <div>
+        <label for="exp-filter">페르소나별 보기</label>
+        <select id="exp-filter"></select>
+      </div>
+      <div>
+        <label for="exp-sort">정렬</label>
+        <select id="exp-sort">
+          <option value="latest">최신 작성순</option>
+          <option value="views">조회순</option>
+        </select>
+      </div>
+    </div>
+    <div id="admin-experience-list" class="admin-list"></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script>renderAdminRecords();</script>
+</body>
+</html>

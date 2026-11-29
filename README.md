@@ -20,6 +20,8 @@ js/config.js    # AppSync 엔드포인트 / API 키 (API_KEY는 직접 입력)
 js/api.js       # AppSync GraphQL 호출 (fetch + x-api-key)
 js/data.js      # 프로필(S01/S02) + DB 초기 입력용 샘플 데이터
 js/app.js       # 렌더링 로직
+js/auth.js      # 관리자 로그인(Cognito) + 관리자용 API 호출
+js/admin.js     # 관리자 화면(S07 기록 관리, S08 질문 관리)
 docs/schema.graphql  # AppSync GraphQL 스키마 원문
 images/         # 이미지 (프로필: images/profile.png)
 ```
@@ -43,3 +45,6 @@ aws cloudfront create-invalidation --distribution-id <배포ID> --paths "/*"
 ```
 
 > AWS 자격 증명(Access Key 등)은 파일/커밋에 포함하지 않습니다.
+
+## 관리자 화면
+`login.html`에서 Cognito 관리자 계정으로 로그인하면 `admin.html`(S07 기록 관리), `admin-questions.html`(S08 질문 관리)을 쓸 수 있습니다. 관리자 요청은 API 키 대신 Cognito ID 토큰(Authorization 헤더)으로 인증합니다.

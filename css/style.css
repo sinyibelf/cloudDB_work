@@ -321,3 +321,15 @@ input, select, textarea {
   from { opacity: 0; transform: translate(-50%, 8px); }
   to   { opacity: 1; transform: translate(-50%, 0); }
 }
+
+/* ----- 관리자 화면 (login.html / admin.html / admin-questions.html) ----- */
+.login-box { max-width: 420px; }
+.admin-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.admin-head { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+.admin-list { display: grid; gap: 12px; }
+.admin-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.admin-actions { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.admin-form { margin: 12px 0 16px; }
+.admin-form .btn { margin-top: 8px; }
+.admin-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.admin-question textarea { margin-bottom: 4px; }

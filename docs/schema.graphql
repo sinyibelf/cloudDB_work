@@ -1,4 +1,7 @@
-type Persona {
+# DB_IntroAPI schema (visitor: API key / admin: Cognito user pool)
+# Updated 2026-11-29: admin features (plan feature 4, 5) + auth directives
+
+type Persona @aws_api_key @aws_cognito_user_pools {
   personaId: ID!
   name: String!
   description: String!
@@ -7,7 +10,7 @@ type Persona {
   createdAt: AWSDateTime!
 }
 
-type Experience {
+type Experience @aws_api_key @aws_cognito_user_pools {
   experienceId: ID!
   personaId: ID!
   title: String!
@@ -20,7 +23,7 @@ type Experience {
   createdAt: AWSDateTime!
 }
 
-type ExperienceConnection {
+type ExperienceConnection @aws_api_key @aws_cognito_user_pools {
   items: [Experience]
   nextToken: String
 }
@@ -31,7 +34,7 @@ enum QuestionStatus {
   HIDDEN
 }
 
-type Question {
+type Question @aws_api_key @aws_cognito_user_pools {
   questionId: ID!
   nickname: String!
   personaId: ID!
@@ -42,7 +45,7 @@ type Question {
   answeredAt: AWSDateTime
 }
 
-type QuestionConnection {
+type QuestionConnection @aws_api_key @aws_cognito_user_pools {
   items: [Question]
   nextToken: String
 }
@@ -53,20 +56,55 @@ input CreateQuestionInput {
   content: String!
 }
 
+input PersonaInput {
+  name: String!
+  description: String!
+  tags: [String]
+}
+
+input CreateExperienceInput {
+  personaId: ID!
+  title: String!
+  content: String!
+  startDate: AWSDate!
+  endDate: AWSDate
+  tags: [String]
+}
+
+input UpdateExperienceInput {
+  title: String!
+  content: String!
+  startDate: AWSDate!
+  endDate: AWSDate
+  tags: [String]
+}
+
 type Query {
-  listPersonas: [Persona]
-  getPersona(personaId: ID!): Persona
-  listExperiencesByPersona(personaId: ID!, limit: Int, nextToken: String): ExperienceConnection
-  listRecentExperiences(limit: Int): [Experience]
-  getExperience(experienceId: ID!): Experience
-  hasLiked(experienceId: ID!, visitorId: ID!): Boolean
-  listAnsweredQuestions(personaId: ID, limit: Int, nextToken: String): QuestionConnection
+  listPersonas: [Persona] @aws_api_key @aws_cognito_user_pools
+  getPersona(personaId: ID!): Persona @aws_api_key @aws_cognito_user_pools
+  listExperiencesByPersona(personaId: ID!, limit: Int, nextToken: String): ExperienceConnection @aws_api_key @aws_cognito_user_pools
+  listRecentExperiences(limit: Int): [Experience] @aws_api_key @aws_cognito_user_pools
+  getExperience(experienceId: ID!): Experience @aws_api_key @aws_cognito_user_pools
+  hasLiked(experienceId: ID!, visitorId: ID!): Boolean @aws_api_key
+  listAnsweredQuestions(personaId: ID, limit: Int, nextToken: String): QuestionConnection @aws_api_key @aws_cognito_user_pools
+  listQuestionsByStatus(status: QuestionStatus!, limit: Int, nextToken: String): QuestionConnection @aws_cognito_user_pools
 }
 
 type Mutation {
-  increaseViewCount(experienceId: ID!): Experience
-  likeExperience(experienceId: ID!, visitorId: ID!): Experience
-  createQuestion(input: CreateQuestionInput!): Question
+  increaseViewCount(experienceId: ID!): Experience @aws_api_key
+  likeExperience(experienceId: ID!, visitorId: ID!): Experience @aws_api_key
+  createQuestion(input: CreateQuestionInput!): Question @aws_api_key
+
+  createPersona(input: PersonaInput!): Persona @aws_cognito_user_pools
+  updatePersona(personaId: ID!, input: PersonaInput!): Persona @aws_cognito_user_pools
+  deletePersona(personaId: ID!): Persona @aws_cognito_user_pools
+  createExperience(input: CreateExperienceInput!): Experience @aws_cognito_user_pools
+  updateExperience(experienceId: ID!, input: UpdateExperienceInput!): Experience @aws_cognito_user_pools
+  deleteExperience(experienceId: ID!): Experience @aws_cognito_user_pools
+
+  answerQuestion(questionId: ID!, answer: String!): Question @aws_cognito_user_pools
+  hideQuestion(questionId: ID!): Question @aws_cognito_user_pools
+  deleteQuestion(questionId: ID!): Question @aws_cognito_user_pools
 }
 
 schema {

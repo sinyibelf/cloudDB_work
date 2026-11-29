@@ -36,7 +36,7 @@
 ## 작업 지침
 
 ### 해야 할 것
-1. S01~S06 화면 작성 (S07, S08 관리자 화면은 제외)
+1. S01~S06 방문자 화면 + 관리자 로그인(login.html), S07 기록 관리(admin.html), S08 질문 관리(admin-questions.html)
 2. 페르소나/경험기록/질문 데이터는 AppSync GraphQL API(`js/api.js`, fetch + x-api-key 헤더)로 조회. 스키마는 `docs/schema.graphql` 기준. S01/S02의 프로필은 `js/data.js`의 `profile`, `seed*` 배열은 DB 초기 입력 참고용 (**사용자가 직접 적을것임**)
 3. 코드 작성 시 사용자가 언제든지 자유롭게 수정 가능하도록 코드 가독성이 좋게 작성할것
 4. 페이지 간 링크 이동은 쿼리스트링 사용 (예: `persona.html?id=p1`)
@@ -60,11 +60,16 @@
 ├── persona.html      # S04
 ├── experience.html   # S05
 ├── questions.html    # S06
+├── login.html        # 관리자 로그인 (Cognito)
+├── admin.html        # S07 기록 관리
+├── admin-questions.html # S08 질문 관리
 ├── css/style.css
 ├── js/config.js      # AppSync 엔드포인트 / API 키 자리
 ├── js/api.js         # AppSync GraphQL 호출
 ├── js/data.js        # 프로필 + DB 초기 입력용 샘플 데이터
 ├── js/app.js         # 렌더링 로직
+├── js/auth.js        # Cognito 로그인 + 관리자용 AppSync 호출(Authorization 헤더)
+├── js/admin.js       # 관리자 화면 렌더링
 ├── docs/schema.graphql
 ├── images/
 └── README.md

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>관리자 로그인 - 페르소나 자기소개</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <h1>관리자 로그인</h1>
+    <form id="login-form" class="block login-box">
+      <label for="login-username">아이디</label>
+      <input id="login-username" type="text" autocomplete="username">
+
+      <label for="login-password">비밀번호</label>
+      <input id="login-password" type="password" autocomplete="current-password">
+
+      <p id="login-message" class="meta" style="margin-top:12px"></p>
+      <button type="submit" class="btn">로그인</button>
+    </form>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script>renderLogin();</script>
+</body>
+</html>
