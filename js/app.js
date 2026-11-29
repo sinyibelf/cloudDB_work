@@ -150,11 +150,23 @@ function renderLayout() {
     ["personas.html", "페르소나"],
     ["questions.html", "질문함"],
   ];
+  // 관리자 링크: 로그인 상태(sessionStorage의 adminSession)면 기록 관리로, 아니면 로그인 화면으로
+  let loggedIn = false;
+  try {
+    loggedIn = !!sessionStorage.getItem("adminSession");
+  } catch (e) {
+    loggedIn = false;
+  }
+  const adminLink = loggedIn
+    ? '<a class="admin-link" href="admin.html">관리</a>'
+    : '<a class="admin-link" href="login.html">관리자</a>';
+
   document.getElementById("site-header").innerHTML = `
     <div class="container">
       <a class="site-logo" href="index.html">${esc(profile.name)}의 자기소개</a>
       <nav class="site-nav">
         ${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}
+        ${adminLink}
       </nav>
     </div>`;
 }

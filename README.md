@@ -23,7 +23,7 @@ js/app.js       # 렌더링 로직
 js/auth.js      # 관리자 로그인(Cognito) + 관리자용 API 호출
 js/admin.js     # 관리자 화면(S07 기록 관리, S08 질문 관리)
 docs/schema.graphql  # AppSync GraphQL 스키마 원문
-images/         # 이미지 (프로필: images/profile.png)
+images/         # 이미지 (프로필/대표 이미지: images/profile.jpg)
 ```
 
 ## API 연결

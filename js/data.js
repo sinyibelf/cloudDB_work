@@ -8,8 +8,8 @@
 const profile = {
   name: "서지민",
   affiliation: "강원대학교 AI융합&클라우드융합학과",
-  intro: "한줄소개",
-  image: "images/profile.png",   // images/ 폴더에 넣은 파일명
+  intro: "MVP 테스트중입니다",
+  image: "images/profile.jpg",   // images/ 폴더에 넣은 파일명 (S01 대표 이미지 + S02 프로필 이미지)
   likes: ["게임", "음악듣기", "그림", "부엉이"],
   dislikes: ["벌레/곤충", "버섯"],
 };
