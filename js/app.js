@@ -445,8 +445,7 @@ async function renderExperienceDetail() {
     api.hasLiked(e.experienceId).catch(() => false),
   ]);
   let liked = likedBefore; // 이 브라우저(visitorId)가 이미 공감했는지
-  let justLiked = false;   // 이번에 방금 공감 성공했는지 (버튼 문구 구분용)
-  let message = "";        // 공감 버튼 아래 안내 문구
+  let message = "";        // 공감 버튼 아래 안내 문구 (네트워크 오류 등)
 
   function draw() {
     const period = `${e.startDate} ~ ${e.endDate || "진행 중"}`;
@@ -464,9 +463,9 @@ async function renderExperienceDetail() {
       ${timelineHtml(e.content)}
 
       <p class="meta" style="margin-top:16px">공감 ${e.likeCount} / 조회 ${e.viewCount}</p>
-      <!-- 공감 성공: "공감함" / 이미 공감(AlreadyLiked, hasLiked true): "이미 공감한 기록입니다" (둘 다 비활성화) -->
+      <!-- 공감했으면(방금 성공 / 이전에 공감) 버튼은 항상 "공감함" + 비활성화 -->
       <button id="like-btn" class="btn" ${liked ? "disabled" : ""}>
-        ${liked ? (justLiked ? "공감함" : ERROR_MESSAGES.AlreadyLiked) : "공감하기"}
+        ${liked ? "공감함" : "공감하기"}
       </button>
       <p class="meta" style="margin-top:8px">${esc(message)}</p>`;
 
@@ -480,16 +479,34 @@ async function renderExperienceDetail() {
       const updated = await api.likeExperience(e.experienceId); // 갱신된 Experience 반환
       if (updated) e = updated;
       liked = true;
-      justLiked = true; // 방금 공감 성공 -> "공감함"
     } catch (err) {
-      if (err.errorType === "AlreadyLiked") liked = true; // "이미 공감한 기록입니다"
-      else if (err.errorType === "NotFound") return showNotFound(); // 그 사이 삭제된 기록
+      if (err.errorType === "AlreadyLiked") {
+        liked = true; // 다른 탭 등에서 이미 공감한 경우
+        showToast(ERROR_MESSAGES.AlreadyLiked);
+      } else if (err.errorType === "NotFound") return showNotFound(); // 그 사이 삭제된 기록
       else message = errorMessage(err);
     }
     draw();
   }
 
   draw();
+  // 이미 공감한 기록에 들어오면 안내를 한 번만 띄움 (5초 뒤 사라짐)
+  if (likedBefore) showToast(ERROR_MESSAGES.AlreadyLiked);
+}
+
+// --- 일회성 안내 (토스트): 화면 아래에 잠깐 띄웠다가 자동으로 사라짐 ---
+// message: 보여줄 문구, duration: 보여줄 시간(ms, 기본 5초)
+function showToast(message, duration = 5000) {
+  const old = document.querySelector(".toast");
+  if (old) old.remove(); // 이전 안내가 남아 있으면 지우고 새로 띄움
+
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.setAttribute("role", "status"); // 화면 낭독기에도 안내가 읽히도록
+  toast.textContent = message;
+  document.body.appendChild(toast);
+
+  setTimeout(() => toast.remove(), duration);
 }
 
 // S06 질문함: listAnsweredQuestions(페르소나 필터, nextToken 더보기) + createQuestion

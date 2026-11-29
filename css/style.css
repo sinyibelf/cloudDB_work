@@ -300,3 +300,24 @@ input, select, textarea {
 /* S04 페이지 이동 버튼 (더보기 이후) */
 .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
 .pager[hidden] { display: none; }
+
+/* ----- 일회성 안내 (토스트, js/app.js showToast) ----- */
+/* 화면 아래 가운데에 잠깐 떴다가 5초 뒤 사라짐 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--block-bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: toast-in 0.2s ease-out;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
